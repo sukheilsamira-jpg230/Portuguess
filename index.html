@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇵🇹 Beginner Portuguese · words + voice</title>
+  <!-- Google Font for a clean, friendly look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: linear-gradient(145deg, #f8f4f0 0%, #ede8e2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      margin: 0;
+    }
+
+    .card {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 3.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e2b2f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #4f5e64;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px dashed #d6cdc4;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .subhead span {
+      background: #dce3e0;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1f3a41;
+    }
+
+    /* word grid */
+    .word-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .word-item {
+      background: white;
+      border-radius: 2rem;
+      padding: 0.8rem 1.5rem 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: 0.15s;
+    }
+
+    .word-item:hover {
+      background: #fcfaf8;
+      border-color: #cfc3b8;
+      box-shadow: 0 8px 18px rgba(70, 50, 30, 0.06);
+    }
+
+    .word-info {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+    }
+
+    .portuguese {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1d2f35;
+      letter-spacing: -0.3px;
+    }
+
+    .english {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #51686e;
+      background: #f0ebe6;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: -0.2px;
+    }
+
+    .voice-btn {
+      background: #e6dfd8;
+      border: none;
+      border-radius: 60px;
+      padding: 0.5rem 1.2rem 0.5rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #1d2f35;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .voice-btn:hover {
+      background: #d5cbc2;
+      transform: scale(1.02);
+      box-shadow: 0 4px 8px rgba(60, 40, 20, 0.08);
+    }
+
+    .voice-btn:active {
+      background: #c5b9ae;
+      transform: scale(0.97);
+    }
+
+    .voice-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 2.2rem;
+      color: #6d7f86;
+      font-size: 0.9rem;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      border-top: 1px solid #dad0c8;
+      padding-top: 1.8rem;
+    }
+
+    .footer-note span {
+      background: #eae3dd;
+      padding: 0.15rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #3b4d53;
+    }
+
+    /* mobile */
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2.5rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .word-item {
+        padding: 0.8rem 1.2rem;
+      }
+      .portuguese {
+        font-size: 1.3rem;
+      }
+      .voice-btn {
+        padding: 0.4rem 1rem 0.4rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* small tweak */
+    .word-item:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>
+      <span>🇵🇹</span> Português
+    </h1>
+    <div class="subhead">
+      <span>✨ beginner words · English translation</span>
+      <span>🔊 click the button to hear</span>
+    </div>
+
+    <div class="word-grid" id="wordList">
+      <!-- words will be inserted by javascript -->
+    </div>
+
+    <div class="footer-note">
+      <span>🔹 12 essential words</span>
+      <span>🎧 works with Web Speech API</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- word list (portuguese, english) -----
+      const words = [
+        { pt: "Olá", en: "Hello" },
+        { pt: "Obrigado", en: "Thank you (masc.)" },
+        { pt: "Obrigada", en: "Thank you (fem.)" },
+        { pt: "Por favor", en: "Please" },
+        { pt: "Sim", en: "Yes" },
+        { pt: "Não", en: "No" },
+        { pt: "Água", en: "Water" },
+        { pt: "Pão", en: "Bread" },
+        { pt: "Café", en: "Coffee" },
+        { pt: "Leite", en: "Milk" },
+        { pt: "Bom dia", en: "Good morning" },
+        { pt: "Boa noite", en: "Good night" }
+      ];
+
+      const wordListContainer = document.getElementById('wordList');
+
+      // ----- helper: speak text using Web Speech API -----
+      function speakPortuguese(text) {
+        // if the browser doesn't support speech, alert once (but gracefully)
+        if (!('speechSynthesis' in window)) {
+          alert('Desculpe, seu navegador não suporta síntese de voz.\n(Sorry, your browser does not support speech synthesis.)');
+          return;
+        }
+
+        // cancel any ongoing speech to avoid overlapping
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-PT';        // European Portuguese accent (pt-PT)
+        utterance.rate = 0.85;           // slightly slower for beginners
+        utterance.pitch = 1.0;
+        utterance.volume = 1;
+
+        // try to find a Portuguese voice (prefer pt-PT)
+        const voices = speechSynthesis.getVoices();
+        const ptVoice = voices.find(voice => voice.lang.startsWith('pt'));
+        if (ptVoice) {
+          utterance.voice = ptVoice;
+        } else {
+          // fallback: any voice, but keep pt-PT language
+          // (some browsers may use a generic voice)
+        }
+
+        // speak!
+        window.speechSynthesis.speak(utterance);
+      }
+
+      // ---- load voices early (some browsers need a kick) ----
+      if ('speechSynthesis' in window) {
+        // Chrome / Edge sometimes need a "warmup" to populate voice list
+        window.speechSynthesis.getVoices(); 
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices(); // refresh
+        };
+      }
+
+      // ----- render word cards -----
+      function renderWords() {
+        let html = '';
+        words.forEach((item, index) => {
+          // escape any special chars (just in case)
+          const ptText = item.pt;
+          const enText = item.en;
+
+          html += `
+            <div class="word-item" data-index="${index}">
+              <div class="word-info">
+                <span class="portuguese">${ptText}</span>
+                <span class="english">${enText}</span>
+              </div>
+              <button class="voice-btn" data-word="${ptText}" aria-label="Ouvir pronúncia de ${ptText}">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <span>ouvir</span>
+              </button>
+            </div>
+          `;
+        });
+        wordListContainer.innerHTML = html;
+
+        // ----- attach click event to all voice buttons -----
+        const buttons = document.querySelectorAll('.voice-btn');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', function(event) {
+            event.stopPropagation(); 
+            const wordToSpeak = this.getAttribute('data-word');
+            if (wordToSpeak) {
+              speakPortuguese(wordToSpeak);
+            }
+          });
+        });
+      }
+
+      renderWords();
+
+      // (optional) if the user clicks anywhere else, we don't interfere
+      // but we also want to make sure that if speechSynthesis is not ready,
+      // we give a friendly fallback.
+      console.log('🇵🇹 Portuguese beginner words ready! Click 🔊 to hear.');
+    })();
+  </script>
+</body>
+</html>
